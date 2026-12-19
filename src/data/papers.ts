@@ -8,8 +8,6 @@ export const papers: Paper[] = [
     published: "October 2026",
     authors: ["Giovanni De Stasio"],
     line: "Borrowers still find money. They pay more for it, and for shorter.",
-    figure: { value: "5.27%", meaning: "US 10-year yield on 6 October 2026, up 48 basis points in five weeks" },
-    rosette: { folds: 48, cut: "woven", meaning: "48 folds, one for each basis point" },
     body: [
       "Between 1 September and 6 October 2026 the US 10-year Treasury yield rose 48 basis points to 5.27%, and long-dated yields jumped in the UK and the euro area too. This report follows that sell-off.",
       "It starts with an energy shock that hit while growth was still strong. The Fed and the ECB both raised rates, and a wave of government and corporate bonds arrived just as central banks had stopped adding demand for long maturities.",
@@ -25,8 +23,6 @@ export const papers: Paper[] = [
     published: "July 2026",
     authors: ["Greta Colia", "Giovanni De Stasio", "Attilio Sferlazza"],
     line: "How one strait moved oil, gas, inflation and the ECB.",
-    figure: { value: "$118", meaning: "a barrel of Brent by the end of the first quarter of 2026, from $61" },
-    rosette: { folds: 20, cut: "lace", meaning: "20 folds, one for each million barrels of crude a day" },
     body: [
       "About 20 million barrels of crude a day pass through the Strait of Hormuz, which is also a major route for LNG. The paper follows the February 2026 escalation from there into Brent, European gas, inflation expectations and central banks.",
       "Brent went from $61 to $118 a barrel by the end of the first quarter. QatarEnergy declared force majeure, and Europe competed with Asia for LNG cargoes just as it needed to refill its storage.",
@@ -45,8 +41,6 @@ export const papers: Paper[] = [
     published: "February 2026",
     authors: ["Carlo Iannazzo", "Matteo Comi", "Paolo Bosco", "Leonardo Lallo", "Giovanni De Stasio"],
     line: "US debt, fragile consumers, and why gold keeps coming up.",
-    figure: { value: "Au", meaning: "gold, the paper's shield against monetary debasement" },
-    rosette: { folds: 5, cut: "petals", meaning: "5 folds, one for each author" },
     body: [
       "Five of us wrote this between late 2025 and early 2026, trying to name the forces behind the current regime.",
       "It covers US debt that can't be sustained, the weakness hidden in consumer credit and a K-shaped economy, gold as protection against monetary debasement, and what global fragmentation does to markets.",

@@ -13,6 +13,7 @@ export function Gallery({ figures }: { figures: Figure[] }) {
           <figure key={figure.src}>
             <button
               type="button"
+              className={figure.inked ? "inked" : undefined}
               aria-label={`Enlarge: ${figure.alt}`}
               onClick={() => {
                 setOpen(figure);

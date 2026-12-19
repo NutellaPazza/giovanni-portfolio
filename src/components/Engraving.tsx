@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Engraver, type EngraveState } from "../lib/engrave";
-import { createLoop, easeOut, hasPointer, loadImage, prefersStill, range } from "../lib/motion";
+import { createLoop, easeOut, loadImage, prefersStill, range } from "../lib/motion";
 
 type Props = {
   src: string;
@@ -13,8 +13,8 @@ type Props = {
 };
 
 /**
- * A photo printed as an engraving. The lines are cut when it scrolls into view; hovering
- * opens a lens on the real photo, and a click or tap develops the whole picture.
+ * A photo printed as an engraving. The lines are cut when it scrolls into view; a click or
+ * tap develops the real photo, another one goes back.
  */
 export function Engraving({ src, alt, width, height, centre = [0.5, 0.5], className = "" }: Props) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -39,8 +39,6 @@ export function Engraving({ src, alt, width, height, centre = [0.5, 0.5], classN
     let begun = 0;
     let draw = still ? 1 : 0;
     let develop = 0;
-    let lens = { x: 0, y: 0, r: 0 };
-    let target = { x: 0, y: 0, r: 0 };
 
     const loop = createLoop((now) => {
       if (!engraver) return false;
@@ -49,9 +47,6 @@ export function Engraving({ src, alt, width, height, centre = [0.5, 0.5], classN
         draw = range(now - begun, 0, 1900);
       }
       develop += (want.current - develop) * (still ? 1 : 0.09);
-      lens.x += (target.x - lens.x) * 0.25;
-      lens.y += (target.y - lens.y) * 0.25;
-      lens.r += (target.r - lens.r) * 0.2;
       const photoHeight = Math.max(h, (w * height) / width);
       const photoWidth = (photoHeight * width) / height;
       const keep = (c: number, view: number, photo: number) => Math.min(photo - view / 2, Math.max(view / 2, c * photo)) / photo;
@@ -67,12 +62,10 @@ export function Engraving({ src, alt, width, height, centre = [0.5, 0.5], classN
         relief: 2.4,
         draw: easeOut(draw),
         clear: [0, 0, 0, 0],
-        lens: [lens.x, lens.y, lens.r > 1 ? lens.r : 0],
         develop,
       };
       engraver.render(state);
-      return draw < 1 || Math.abs(want.current - develop) > 0.002 || Math.abs(target.r - lens.r) > 0.4 ||
-        Math.abs(target.x - lens.x) + Math.abs(target.y - lens.y) > 0.4;
+      return draw < 1 || Math.abs(want.current - develop) > 0.002;
     });
     wake.current = loop.wake;
 
@@ -97,33 +90,11 @@ export function Engraving({ src, alt, width, height, centre = [0.5, 0.5], classN
       seen.observe(canvas);
     }).catch(() => setPlain(true));
 
-    const move = (event: PointerEvent) => {
-      const box = canvas.getBoundingClientRect();
-      target = { x: event.clientX - box.left, y: event.clientY - box.top, r: 120 };
-      if (lens.r < 1) lens = { ...target, r: lens.r };
-      loop.wake();
-    };
-    const leave = () => {
-      target = { ...target, r: 0 };
-      loop.wake();
-    };
-    // A page change fades the ink from one note to the next; take the final colour.
-    const inked = (event: TransitionEvent) => {
-      if (event.propertyName !== "--ink") return;
-      engraver?.readColors();
-      loop.wake();
-    };
-    document.documentElement.addEventListener("transitionend", inked);
-    if (hasPointer()) {
-      canvas.addEventListener("pointermove", move);
-      canvas.addEventListener("pointerleave", leave);
-    }
     return () => {
       gone = true;
       loop.stop();
       resize.disconnect();
       seen.disconnect();
-      document.documentElement.removeEventListener("transitionend", inked);
       engraver?.destroy();
     };
     // The photo and its framing never change for a mounted engraving.

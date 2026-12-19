@@ -15,12 +15,6 @@
     <link rel="canonical" href="https://giovanni-portfolio-rho.vercel.app/" />
     <link rel="icon" href="/favicon.svg" />
     <script>
-      // Each section is printed in the ink of one euro note (colours in styles.css). Set before
-      // first paint here, then again by App.tsx on every navigation.
-      window.noteFor = function (path) {
-        return { projects: "20", research: "10", ventures: "200", experiences: "5", about: "500" }[path.split("/")[1]] || "100";
-      };
-      document.documentElement.dataset.note = window.noteFor(location.pathname);
       // Before first paint: the GDS intro plays on the home page, once per session, if motion is allowed.
       try {
         var seen = sessionStorage.getItem("gds-intro-seen");

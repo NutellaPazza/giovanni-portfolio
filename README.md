@@ -8,7 +8,7 @@ My personal site: the trading systems and apps I build, the research I write, an
 
 ## The idea
 
-Banknotes show landscapes and portraits engraved in lines of ink. I study money, so I had my own photos engraved the same way. A small WebGL shader redraws each one in your browser, and every section is printed in the colour of a euro note. Put the cursor on a photo to see the original.
+Banknotes show landscapes and portraits engraved in lines of ink. I study money, so I had my own photos engraved the same way. A small WebGL shader redraws each one in your browser, and the whole site uses a single green ink. On the About page you can switch from the engraving to the real photo.
 
 ## Stack
 
@@ -16,9 +16,9 @@ React 19, TypeScript, Vite and React Router, with plain CSS. Deployed on Vercel.
 
 ```
 src/
-├── data/          # projects, papers, ventures, roles and education as typed objects
-├── pages/         # one file per page
-├── components/    # engraved photo, rosettes, portrait lens, intro, navigation
+├── data/          # work, projects, papers, ventures, competitions and education as typed objects
+├── pages/         # page layouts
+├── components/    # engraved photo, portrait lens, intro, navigation
 └── lib/           # the engraving shader and small motion helpers
 public/            # photos, charts, research PDFs, CV
 ```

@@ -7,7 +7,6 @@ export const projects: Project[] = [
     year: "2026",
     kind: "Trading system",
     line: "I tested short signals on 16 years of Bitcoin data, then traded them live on Polymarket for two months.",
-    rosette: { folds: 16, cut: "lace", meaning: "16 folds, one for each year of Bitcoin data" },
     sections: [
       {
         title: "The question",
@@ -35,7 +34,6 @@ export const projects: Project[] = [
     year: "2025",
     kind: "App",
     line: "An app that prices the same option three ways, so you can see where the models disagree.",
-    rosette: { folds: 11, cut: "petals", meaning: "11 folds, one for each option strategy in the app" },
     sections: [
       {
         title: "What it does",
@@ -60,7 +58,6 @@ export const projects: Project[] = [
     year: "2026",
     kind: "Backtest",
     line: "The VIX jumps when markets panic, then falls back. I built a backtest to see if that can be traded.",
-    rosette: { folds: 13, cut: "woven", meaning: "13 folds, one for each year in the backtest" },
     sections: [
       {
         title: "The data",
@@ -97,34 +94,4 @@ export const projects: Project[] = [
       { src: "/vx2-dashboard-backtest-1.png", alt: "Dashboard of the first backtest", caption: "First backtest, no time limit", width: 2425, height: 1489 },
     ],
   },
-  {
-    slug: "ai-campus-navigator-innovate",
-    title: "AI Campus Navigator",
-    year: "2025",
-    kind: "24-hour hackathon",
-    line: "AI agents that answer the questions a university website makes you hunt for.",
-    rosette: { folds: 24, cut: "shell", meaning: "24 folds, one for each hour we had" },
-    sections: [
-      {
-        title: "The problem",
-        body: "University websites are big, scattered and hard to search. At the first INNOVA/TE 24h Hackathon at Bocconi we asked several student groups about it, and the survey confirmed it wasn't only us.",
-      },
-      {
-        title: "The idea",
-        body: "Agents that sit on top of a university's site and documents. They answer students directly, pass on what they can't answer, and the knowledge base improves from each exchange. Universities would pay for the licence and students would use it for free.",
-      },
-      {
-        title: "My part",
-        body: "I worked on checking the problem, the concept, the business model and how the agents should behave, using the Datapizza framework.",
-      },
-    ],
-    tools: ["AI agents", "Datapizza", "User research"],
-    links: [],
-    figures: [
-      { src: "/ai-campus-navigator-cover.jpg", alt: "Cover slide of the pitch: Navigating the university website without tears", caption: "Our pitch, Team 5", width: 1584, height: 936 },
-    ],
-  },
 ];
-
-/** Work shows what I built for markets; the hackathon lives with the ventures. */
-export const work = projects.filter((project) => project.slug !== "ai-campus-navigator-innovate");

@@ -4,14 +4,16 @@ import { Link } from "react-router-dom";
 import { Portrait } from "../components/Portrait";
 import { profile } from "../data/profile";
 import { Engraver } from "../lib/engrave";
-import { clamp, createLoop, easeOut, hasPointer, lerp, loadImage, prefersStill, range, smooth } from "../lib/motion";
+import { clamp, createLoop, easeOut, lerp, loadImage, prefersStill, range, smooth } from "../lib/motion";
 
 const index = [
-  { href: "/projects", title: "Work", text: "A Bitcoin system I traded live, an option pricing app, a VIX backtest" },
+  { href: "/work", title: "Work", text: "B2B strategy at Finanz, a fintech" },
+  { href: "/projects", title: "Projects", text: "A Bitcoin system, an option pricing app, a VIX backtest" },
   { href: "/research", title: "Research", text: "The bond sell-off, the Hormuz shock, gold and US debt" },
-  { href: "/ventures", title: "Ventures", text: "Vantedge, Vault Capital, and 24 hours at a hackathon" },
-  { href: "/experiences", title: "Experience", text: "The IMC Prosperity 4 final, Finanz, EY, Bocconi" },
-  { href: "/about", title: "About", text: "Physics before finance. Mountains, cinema, chess, Smash Bros" },
+  { href: "/ventures", title: "Ventures", text: "Vantedge, Vault Capital, a 24-hour hackathon" },
+  { href: "/competitions", title: "Competitions", text: "Solo finalist in IMC Prosperity 4" },
+  { href: "/education", title: "Education", text: "Bocconi, student associations, certificates" },
+  { href: "/about", title: "About", text: "Physics before finance. Mountains, cinema, chess" },
 ];
 
 /** The photo, and where the rider sits on it. */
@@ -52,8 +54,6 @@ export function Home() {
     let p = 0;
     let began = 0;
     let draw = still ? 1 : 0;
-    let lens = { x: 0, y: 0, r: 0 };
-    let target = { x: 0, y: 0, r: 0 };
 
     const measure = () => {
       w = canvas.clientWidth;
@@ -100,11 +100,6 @@ export function Home() {
       const focusX = clamp(w * 0.56, w - (1 - PHOTO.rider[0]) * across, PHOTO.rider[0] * across);
       const anchor = lerp(focusY, firstRow, dive);
 
-      lens.x += (target.x - lens.x) * 0.25;
-      lens.y += (target.y - lens.y) * 0.25;
-      const open = range(p, 0.5, 0.42) * target.r;
-      lens.r += (open - lens.r) * 0.2;
-
       engraver.render({
         focus: [focusX, focusY],
         target: PHOTO.rider,
@@ -117,7 +112,6 @@ export function Home() {
         relief: 2.6 * (1 - drain),
         draw: easeOut(draw),
         clear: [clear[0], clear[1], clear[2] * (1 + aside * 0.2), Math.max(1, clear[3] * (1 - aside))],
-        lens: [lens.x, lens.y, lens.r > 1 ? lens.r : 0],
         develop: 0,
       });
 
@@ -129,29 +123,10 @@ export function Home() {
         list.style.opacity = String(shown);
         list.style.visibility = shown > 0.02 ? "visible" : "hidden";
       }
-      const settling = Math.abs(target.x - lens.x) + Math.abs(target.y - lens.y) + Math.abs(open - lens.r) > 0.5;
-      return draw < 1 || p !== goal || settling;
+      return draw < 1 || p !== goal;
     });
 
     const wake = () => loop.wake();
-    const move = (event: PointerEvent) => {
-      const box = canvas.getBoundingClientRect();
-      const overText = (event.target as HTMLElement).closest(".hero-text, .index");
-      target = { x: event.clientX - box.left, y: event.clientY - box.top, r: overText ? 0 : 118 };
-      if (lens.r < 1) lens = { ...target, r: lens.r };
-      loop.wake();
-    };
-    const leave = () => {
-      target = { ...target, r: 0 };
-      loop.wake();
-    };
-    const inked = (event: TransitionEvent) => {
-      if (event.propertyName !== "--ink") return;
-      engraver?.readColors();
-      loop.wake();
-    };
-    document.documentElement.addEventListener("transitionend", inked);
-    const pin = canvas.parentElement!;
     const resize = new ResizeObserver(() => {
       measure();
       loop.wake();
@@ -167,10 +142,6 @@ export function Home() {
       resize.observe(intro);
       held.observe(document.documentElement, { attributes: true, attributeFilter: ["data-intro"] });
       window.addEventListener("scroll", wake, { passive: true });
-      if (hasPointer()) {
-        pin.addEventListener("pointermove", move);
-        pin.addEventListener("pointerleave", leave);
-      }
       document.fonts.ready.then(() => {
         measure();
         loop.wake();
@@ -182,10 +153,7 @@ export function Home() {
       loop.stop();
       resize.disconnect();
       held.disconnect();
-      document.documentElement.removeEventListener("transitionend", inked);
       window.removeEventListener("scroll", wake);
-      pin.removeEventListener("pointermove", move);
-      pin.removeEventListener("pointerleave", leave);
       engraver?.destroy();
     };
   }, [still]);
@@ -209,7 +177,7 @@ export function Home() {
           </p>
           <div className="hero-links">
             <Link className="button" to="/projects">
-              See my work <ArrowRightIcon aria-hidden="true" />
+              See my projects <ArrowRightIcon aria-hidden="true" />
             </Link>
             <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
             <a href={profile.github} target="_blank" rel="noreferrer">GitHub</a>

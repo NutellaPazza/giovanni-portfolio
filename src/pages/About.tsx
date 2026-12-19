@@ -30,10 +30,10 @@ export function About() {
           alt="Giovanni on a snowy ridge with an ice axe and crampons, valleys behind him"
           width={1350}
           height={1800}
-          centre={[0.5, 0.66]}
+          centre={[0.5, 0.69]}
         />
+        <h2>Outside</h2>
         <div className="reading">
-          <h2>Outside</h2>
           <p>
             One of my biggest dreams is to visit every country in the world: every culture, every food, every place that changes
             the way I look at things. I know it will take time, money, and trade-offs, but it is one of the things I want most.

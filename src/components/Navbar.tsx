@@ -4,10 +4,12 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { profile } from "../data/profile";
 
 export const pages = [
-  { label: "Work", href: "/projects" },
+  { label: "Work", href: "/work" },
+  { label: "Projects", href: "/projects" },
   { label: "Research", href: "/research" },
   { label: "Ventures", href: "/ventures" },
-  { label: "Experience", href: "/experiences" },
+  { label: "Competitions", href: "/competitions" },
+  { label: "Education", href: "/education" },
   { label: "About", href: "/about" },
 ];
 

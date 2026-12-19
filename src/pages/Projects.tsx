@@ -1,22 +1,21 @@
 import { Link } from "react-router-dom";
-import { Rosette } from "../components/Rosette";
-import { work } from "../data/projects";
+import { projects } from "../data/projects";
 
-export function Work() {
+export function Projects() {
   return (
     <div className="page">
       <header className="page-head">
-        <h1>Work</h1>
+        <h1>Projects</h1>
         <p>Three things I built because I wanted to know if an idea about markets was true.</p>
       </header>
-      <ul className="works">
-        {work.map((project) => (
-          <li key={project.slug} data-spin>
-            <Rosette data={project.rosette} />
+      <ul className="rows">
+        {projects.map((project) => (
+          <li key={project.slug}>
+            <p className="meta">
+              {project.kind} <br />
+              {project.year}
+            </p>
             <div>
-              <p className="meta">
-                {project.kind}, {project.year}
-              </p>
               <h2>
                 <Link to={`/projects/${project.slug}`}>{project.title}</Link>
               </h2>

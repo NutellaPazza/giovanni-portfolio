@@ -1,15 +1,23 @@
 import { ArrowTopRightIcon } from "@radix-ui/react-icons";
+import { Link } from "react-router-dom";
 import type { LinkItem, Section } from "../types";
 
+/** The first link is a button, the others are plain. Files and other sites open in a new tab. */
 export function Links({ links }: { links: LinkItem[] }) {
   if (!links.length) return null;
   return (
-    <p className="piece-links">
-      {links.map((link, i) => (
-        <a key={link.href} className={i ? "" : "button"} href={link.href} target="_blank" rel="noreferrer">
-          {link.label} <ArrowTopRightIcon aria-hidden="true" />
-        </a>
-      ))}
+    <p className="links">
+      {links.map(({ href, label }, i) =>
+        href.startsWith("/") && !href.endsWith(".pdf") ? (
+          <Link key={href} className={i ? "" : "button"} to={href}>
+            {label}
+          </Link>
+        ) : (
+          <a key={href} className={i ? "" : "button"} href={href} target="_blank" rel="noreferrer">
+            {label} <ArrowTopRightIcon aria-hidden="true" />
+          </a>
+        ),
+      )}
     </p>
   );
 }

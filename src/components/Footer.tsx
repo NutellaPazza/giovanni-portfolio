@@ -15,8 +15,7 @@ export function Footer() {
         <Link to="/privacy">Privacy</Link>
       </div>
       <p className="foot-note">
-        Banknotes are engraved with lines of ink, so the photos here are too, live in your browser. Each section takes the
-        colour of a euro note. Backtests are simulations, not investment advice.
+        Banknotes are engraved with lines of ink, so the photos here are too, live in your browser. Backtests are simulations, not investment advice.
       </p>
     </footer>
   );

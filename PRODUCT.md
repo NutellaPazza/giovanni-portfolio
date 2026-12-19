@@ -14,7 +14,7 @@ A personal portfolio. It should make three things clear in this order: Giovanni 
 
 ## Brand Personality
 
-Curious, precise, personal. The site borrows its look from printed money: engraved lines, one ink per section, patterns that count something real.
+Curious, precise, personal. The site borrows its look from printed money: engraved lines and a single green ink. Every item sits in the section where a recruiter would look for it.
 
 ## Anti-references
 

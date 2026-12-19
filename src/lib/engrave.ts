@@ -29,8 +29,6 @@ export type EngraveState = {
   draw: number;
   /** Ellipse left unprinted, like a note's watermark area: x, y, radius x, radius y. */
   clear: [number, number, number, number];
-  /** Circle where the original photo shows: x, y, radius. */
-  lens: [number, number, number];
   /** 0 to 1: the whole engraving turning back into the photo. */
   develop: number;
 };
@@ -44,7 +42,7 @@ uniform sampler2D photo;
 uniform vec2 size, photoSize, focus, target;
 uniform float dpr, photoHeight, period, anchor, ink, rule, relief, draw, develop, hatch;
 uniform vec4 clearArea;
-uniform vec3 lens, inkColor, paperColor;
+uniform vec3 inkColor, paperColor;
 out vec4 color;
 
 float hash(float n){ return fract(sin(n * 91.345) * 47453.5453); }
@@ -90,19 +88,16 @@ void main(){
   vec2 uv = toPhoto(px);
   float inside = step(0., uv.x) * step(uv.x, 1.) * step(0., uv.y) * step(uv.y, 1.);
   float real = textureLod(photo, uv, 0.).g;
-  float ring = length(px - lens.xy);
-  float open = step(.5, lens.z) * clamp((lens.z - ring) / soft + .5, 0., 1.);
-  float rim = step(.5, lens.z) * line(abs(ring - lens.z), 1.6, soft);
-  float shown = max(open, smoothstep(0., 1., develop)) * inside;
+  float shown = smoothstep(0., 1., develop) * inside;
 
   vec3 printedInk = mix(paperColor, inkColor, mark);
   vec3 photoInk = mix(inkColor * .82, paperColor, smoothstep(.02, .98, real));
-  color = vec4(mix(mix(printedInk, photoInk, shown), inkColor, rim), 1.);
+  color = vec4(mix(printedInk, photoInk, shown), 1.);
 }`;
 
 const UNIFORMS = [
   "size", "photoSize", "focus", "target", "dpr", "photoHeight", "period", "anchor", "ink", "rule",
-  "relief", "draw", "develop", "hatch", "clearArea", "lens", "inkColor", "paperColor",
+  "relief", "draw", "develop", "hatch", "clearArea", "inkColor", "paperColor",
 ] as const;
 
 /** Any CSS colour to linear 0..1 sRGB numbers, read through a 1px canvas. */
@@ -169,7 +164,7 @@ export class Engraver {
     this.gl.viewport(0, 0, this.canvas.width, this.canvas.height);
   }
 
-  readColors() {
+  private readColors() {
     const css = getComputedStyle(this.canvas);
     this.gl.uniform3fv(this.at.inkColor, readColor(css.getPropertyValue("--ink")));
     this.gl.uniform3fv(this.at.paperColor, readColor(css.getPropertyValue("--paper")));
@@ -192,7 +187,6 @@ export class Engraver {
     gl.uniform1f(at.develop, s.develop);
     gl.uniform1f(at.hatch, s.hatch);
     gl.uniform4fv(at.clearArea, s.clear);
-    gl.uniform3fv(at.lens, s.lens);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 

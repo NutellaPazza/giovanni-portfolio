@@ -6,20 +6,25 @@ Banknotes show landscapes and portraits engraved in lines of ink. Giovanni studi
 
 ## Colour
 
-Each section is printed with one ink on one paper, taken from a euro note. The pairs are the `[data-note]` rules in `src/styles.css`.
+One ink on one paper for the whole site: the green of a banknote. `--ink` and `--paper` in `src/styles.css` are the only two colours; secondary text and hairlines are mixes of them, and secondary text stays above 4.5:1.
 
-| Section | Note | Ink |
-|---|---|---|
-| Home | €100 | green |
-| Work | €20 | blue |
-| Research | €10 | red |
-| Ventures | €200 | yellow and brown |
-| Experience | €5 | grey |
-| About | €500 | plum |
+Pictures that arrive with their own colours are printed in the ink (`.inked`). The VIX charts are the exception: they keep their original colours.
 
-Nothing else adds a colour. Secondary text and hairlines are mixes of the same ink and paper, and secondary text stays above 4.5:1. The VIX charts keep their original colours.
+## Structure
 
-`index.html` sets the note before the first paint, so a page never flashes in the wrong ink.
+Seven pages, and each thing lives in one place.
+
+| Page | What goes there |
+|---|---|
+| Work | Real jobs only |
+| Projects | Things built alone: systems, apps, backtests |
+| Research | Papers |
+| Ventures | Startups and hackathons, in separate groups |
+| Competitions | Trading and maths contests |
+| Education | Degree, campus roles, certificates |
+| About | The person |
+
+Work, Ventures, Competitions and Education share one page component (`Entries.tsx`) and differ only in `src/data/`.
 
 ## Type
 
@@ -27,18 +32,18 @@ Mona Sans, self-hosted, one family for everything. Headings are wide and heavy (
 
 ## Signature pieces
 
-- **Engraving** (`lib/engrave.ts`): a WebGL2 shader draws a photo as horizontal lines that swell where the photo is dark, with a second set of lines crossing the shadows. Hovering opens a lens on the real photo; on the About page a click develops all of it.
+- **Engraving** (`lib/engrave.ts`): a WebGL2 shader draws a photo as horizontal lines that swell where the photo is dark, with a second set of lines crossing the shadows. On the About page a click develops the real photo. Nothing on the home photo reacts to the cursor: it gets in the way of scrolling.
 - **Home scroll**: the view comes down from the sky to the rider, then goes into the engraving until its lines become the ruled rows of the index.
-- **Rosettes** (`Rosette.tsx`): the guilloche patterns printed on notes. The number of folds counts something real in each project, paper or venture. Keep it that way for new entries.
 - **Microprint** (`Portrait.tsx`): under the cursor the portrait is redrawn in tiny words, like the text hidden on a note.
 - **GDS intro**: a terminal types the ticker, Enter opens the site, and the screen dissolves into characters. Home only, once per session.
-- **Dollar trail**: follows a fine pointer, in the ink of the page.
+- **Dollar trail**: follows a fine pointer, in the same ink.
 
 ## Motion rules
 
 - Under `prefers-reduced-motion`, or without WebGL2, the home page is a still picture followed by the index. No intro, no trail.
 - Loops stop when their canvas is off screen.
 - Hovering a row dims the others. No image floats over the list.
+- No decoration that says nothing about the content: no ornaments, no unexplained big numbers.
 
 ## Copy
 

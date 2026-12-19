@@ -1,11 +1,9 @@
 export type LinkItem = { label: string; href: string };
 
-/** The engraved rosette of an item: its folds count something real about the work. */
-export type Rosette = { folds: number; cut: "woven" | "petals" | "lace" | "shell"; meaning: string };
-
 export type Section = { title: string; body: string | string[] };
 
-export type Figure = { src: string; alt: string; caption: string; width: number; height: number };
+/** `inked` prints the picture in the site's ink. The backtest charts keep their own colours. */
+export type Figure = { src: string; alt: string; caption: string; width: number; height: number; inked?: boolean };
 
 export type Project = {
   slug: string;
@@ -13,7 +11,6 @@ export type Project = {
   year: string;
   kind: string;
   line: string;
-  rosette: Rosette;
   sections: Section[];
   tools: string[];
   links: LinkItem[];
@@ -27,34 +24,21 @@ export type Paper = {
   published: string;
   authors: string[];
   line: string;
-  /** The one thing to remember from the paper, set large. */
-  figure: { value: string; meaning: string };
-  rosette: Rosette;
   body: string[];
   links: LinkItem[];
 };
 
-export type Role = {
+/** One job, venture, competition or course. */
+export type Entry = {
   id: string;
-  organisation: string;
-  role: string;
-  place: string;
-  /** "Oct 2025" */
-  start: string;
-  /** "Mar 2026", or null while it is still going. */
-  end: string | null;
-  line: string;
-  did: string[];
-  image?: { src: string; alt: string; width: number; height: number };
-  links?: LinkItem[];
-};
-
-export type Venture = {
   name: string;
   role: string;
   when: string;
   line: string;
-  body: string;
-  rosette: Rosette;
-  link?: LinkItem;
+  body?: string[];
+  links?: LinkItem[];
+  figure?: Omit<Figure, "caption">;
 };
+
+/** A page made of entries. Groups get a heading only when the page has more than one. */
+export type Shelf = { title: string; intro: string; groups: { title: string; entries: Entry[] }[] };
