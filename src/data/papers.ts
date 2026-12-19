@@ -16,10 +16,7 @@ export const papers: Paper[] = [
       "Most of the damage landed in benchmark rates. Investment-grade spreads barely moved; the stress showed up in CCC credit and in what France pays over Germany. The Paramount Skydance financing is the clearest case: strong demand for the short bonds, weak demand for the long ones.",
       "For issuers, the report argues that waiting is also a decision. It suggests funding maturities early and in stages, and choosing the tenor that fits the business over the one with the lowest coupon.",
     ],
-    links: [
-      { label: "Open the report (PDF)", href: "https://vantedgeorg.com/static/reports/giovanni-dcm-credit-flow-oct2026.pdf" },
-      { label: "Vantedge research", href: "https://vantedgeorg.com/research" },
-    ],
+    links: [],
   },
   {
     slug: "hormuz-shock-market-transmission",
