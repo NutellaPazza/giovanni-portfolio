@@ -10,6 +10,7 @@ import { Experience } from "./pages/Experience";
 import { Home } from "./pages/Home";
 import { NotFound } from "./pages/NotFound";
 import { PaperDetail } from "./pages/PaperDetail";
+import { Privacy } from "./pages/Privacy";
 import { Research } from "./pages/Research";
 import { Ventures } from "./pages/Ventures";
 import { Work } from "./pages/Work";
@@ -28,6 +29,7 @@ const TITLES: Record<string, string> = {
   ventures: "Ventures",
   experiences: "Experience",
   about: "About",
+  privacy: "Privacy",
 };
 
 /** Addresses shared before December 2026 (GitHub, LinkedIn, the CV) still land somewhere. */
@@ -88,6 +90,7 @@ export default function App() {
           <Route path="/experiences/:slug" element={<OldRole />} />
           <Route path="/education" element={<Navigate replace to="/experiences#education" />} />
           <Route path="/about" element={<About />} />
+          <Route path="/privacy" element={<Privacy />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
