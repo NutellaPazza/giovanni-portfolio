@@ -10,15 +10,15 @@ The site serves quick visitors such as recruiters, hiring managers, classmates, 
 
 ## Product Purpose
 
-This is a premium personal portfolio and long-term digital archive. It should introduce the owner professionally, make the CV and contact routes easy to find, and let visitors move from one area of work to another without feeling like they are browsing isolated CV sections.
+A personal portfolio. It should make three things clear in this order: Giovanni studies finance and that is the main focus; building things (trading systems, apps, research, ventures); curious about a lot more than finance. The CV and contact links are always one click away.
 
 ## Brand Personality
 
-Analytical, entrepreneurial, personal. The site should feel like a fintech product built on Bloomberg-grade data, with startup energy and enough warmth to show the person behind the profile.
+Curious, precise, personal. The site borrows its look from printed money: engraved lines, one ink per section, patterns that count something real.
 
 ## Anti-references
 
-Avoid generic developer portfolios, neon crypto aesthetics, navy-and-gold banking clichés, excessive gradients, stock-template project grids, skill percentage bars, fake metrics or fake live data, strategy parameters of private research, invented biographies, and cluttered navigation.
+Avoid generic developer portfolios, trading-terminal and Bloomberg-orange styling, neon crypto aesthetics, long single pages, navy-and-gold banking clichés, excessive gradients, stock-template project grids, skill percentage bars, fake metrics or fake live data, strategy parameters of private research, invented biographies, and cluttered navigation.
 
 ## Design Principles
 

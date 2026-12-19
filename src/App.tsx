@@ -1,56 +1,93 @@
 import { Analytics } from "@vercel/analytics/react";
-import { useEffect, useState } from "react";
-import { Route, Routes, useLocation } from "react-router-dom";
+import { useEffect, useLayoutEffect, useState } from "react";
+import { Navigate, Route, Routes, useLocation, useParams } from "react-router-dom";
 import { DollarTrail } from "./components/DollarTrail";
 import { Footer } from "./components/Footer";
 import { Intro, shouldShowIntro } from "./components/Intro";
 import { Navbar } from "./components/Navbar";
 import { About } from "./pages/About";
-import { ArticleDetail } from "./pages/ArticleDetail";
-import { Education } from "./pages/Education";
-import { ExperienceDetail } from "./pages/ExperienceDetail";
-import { Experiences } from "./pages/Experiences";
+import { Experience } from "./pages/Experience";
 import { Home } from "./pages/Home";
 import { NotFound } from "./pages/NotFound";
-import { ProjectDetail } from "./pages/ProjectDetail";
-import { Projects } from "./pages/Projects";
+import { PaperDetail } from "./pages/PaperDetail";
 import { Research } from "./pages/Research";
 import { Ventures } from "./pages/Ventures";
+import { Work } from "./pages/Work";
+import { WorkDetail } from "./pages/WorkDetail";
 
-function ScrollToTop() {
-  const location = useLocation();
+declare global {
+  interface Window {
+    /** Defined in index.html: which euro note a path is printed like. */
+    noteFor: (path: string) => string;
+  }
+}
 
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "auto" });
-  }, [location.pathname]);
+const TITLES: Record<string, string> = {
+  projects: "Work",
+  research: "Research",
+  ventures: "Ventures",
+  experiences: "Experience",
+  about: "About",
+};
 
-  return null;
+/** Addresses shared before December 2026 (GitHub, LinkedIn, the CV) still land somewhere. */
+const MOVED: Record<string, string> = {
+  "who-will-buy-the-debt": "/research/who-will-buy-the-debt",
+  "hormuz-shock-market-transmission": "/research/hormuz-shock-market-transmission",
+  "macro-financial-assessment-global-regime": "/research/macro-financial-assessment-global-regime",
+  "vix-research": "/projects/vix-strategy",
+};
+
+function OldPaper() {
+  const { slug = "" } = useParams();
+  return <Navigate replace to={MOVED[slug] ?? "/research"} />;
+}
+
+function Project() {
+  const { slug = "" } = useParams();
+  return MOVED[slug] ? <Navigate replace to={MOVED[slug]} /> : <WorkDetail />;
+}
+
+function OldRole() {
+  const { slug } = useParams();
+  return <Navigate replace to={`/experiences#${slug}`} />;
 }
 
 export default function App() {
   const [intro, setIntro] = useState(shouldShowIntro);
+  const { pathname, hash } = useLocation();
+
+  useLayoutEffect(() => {
+    const section = TITLES[pathname.split("/")[1]];
+    document.documentElement.dataset.note = window.noteFor(pathname);
+    document.title = section ? `${section} · Giovanni De Stasio` : "Giovanni De Stasio";
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!hash) window.scrollTo(0, 0);
+  }, [pathname, hash]);
 
   return (
     <>
       {intro && <Intro onDone={() => setIntro(false)} />}
       <DollarTrail />
-      <a className="skip-link" href="#main">
+      <a className="skip" href="#main">
         Skip to content
       </a>
-      <ScrollToTop />
       <Navbar />
-      <main id="main" tabIndex={-1}>
+      <main id="main" key={pathname} tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/experiences" element={<Experiences />} />
-          <Route path="/experiences/:slug" element={<ExperienceDetail />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/projects/:slug" element={<ProjectDetail />} />
-          <Route path="/projects/research/:slug" element={<ArticleDetail />} />
+          <Route path="/projects" element={<Work />} />
+          <Route path="/projects/:slug" element={<Project />} />
+          <Route path="/projects/research/:slug" element={<OldPaper />} />
           <Route path="/research" element={<Research />} />
+          <Route path="/research/:slug" element={<PaperDetail />} />
           <Route path="/ventures" element={<Ventures />} />
-          <Route path="/education" element={<Education />} />
+          <Route path="/experiences" element={<Experience />} />
+          <Route path="/experiences/:slug" element={<OldRole />} />
+          <Route path="/education" element={<Navigate replace to="/experiences#education" />} />
+          <Route path="/about" element={<About />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

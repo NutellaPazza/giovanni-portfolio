@@ -109,10 +109,10 @@ function AsciiField({ dissolving }: { dissolving: boolean }) {
     if (!canvas || !ctx) return;
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const styles = getComputedStyle(document.documentElement);
+    const styles = getComputedStyle(canvas);
     const ink = styles.getPropertyValue("--ink").trim() || "#ecebe5";
     const accent = styles.getPropertyValue("--accent").trim() || "#8fd6a0";
-    const black = "#060708";
+    const black = styles.getPropertyValue("--paper").trim();
 
     let w = 0;
     let h = 0;
@@ -148,7 +148,7 @@ function AsciiField({ dissolving }: { dissolving: boolean }) {
 
     resize();
     window.addEventListener("resize", resize);
-    ctx.font = `${CELL_H - 5}px "Geist Mono", ui-monospace, Menlo, monospace`;
+    ctx.font = `${CELL_H - 5}px ui-monospace, SFMono-Regular, Menlo, monospace`;
     ctx.textBaseline = "top";
 
     const glyph = () => GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
@@ -188,7 +188,8 @@ function AsciiField({ dissolving }: { dissolving: boolean }) {
       // Rain at ~30 fps: a translucent wash leaves short trails behind each head.
       if (now - last < 33) return;
       last = now;
-      ctx.fillStyle = "rgba(6, 7, 8, 0.16)";
+      ctx.globalAlpha = 0.16;
+      ctx.fillStyle = black;
       ctx.fillRect(0, 0, w, h);
       ctx.fillStyle = accent;
       for (let c = 0; c < cols; c += 1) {
@@ -314,8 +315,7 @@ export function Intro({ onDone }: { onDone: () => void }) {
         <div className="intro-lookup" data-on={showLookup} data-picked={phase === "picked" || phase === "leaving"}>
           <span className="sym">GDS</span>
           <span className="desc">Giovanni De Stasio · Bocconi · Milan</span>
-          <span className="cls">PROFILE</span>
-        </div>
+                  </div>
 
         <div className="intro-hint" data-on={showHint}>
           <span>1 result</span>

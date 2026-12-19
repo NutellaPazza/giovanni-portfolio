@@ -66,8 +66,6 @@ export function DollarTrail() {
       p.born = performance.now();
       p.life = LIFE[0] + Math.random() * (LIFE[1] - LIFE[0]);
       p.el.style.fontSize = `${p.size}px`;
-      // Mostly warm ink; one in six picks up the accent green.
-      p.el.style.color = Math.random() < 1 / 6 ? "var(--accent)" : "var(--ink)";
       if (!frame) frame = requestAnimationFrame(tick);
     };
 

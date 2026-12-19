@@ -1,54 +1,30 @@
-import type { LinkItem } from "../types";
+import type { Venture } from "../types";
 
-export type Venture = {
-  id: string;
-  name: string;
-  stamp: string;
-  pitch: string;
-  terms: { term: string; value: string }[];
-  link: LinkItem;
-};
-
-// The startup side of the profile, summarised as term sheets. Every value comes from
-// the matching experience or project entry.
 export const ventures: Venture[] = [
   {
-    id: "vault-capital",
-    name: "Vault Capital",
-    stamp: "Accelerator",
-    pitch: "A retail venture-investing platform that gives small tickets access to startup deals.",
-    terms: [
-      { term: "Program", value: "TEF Ignition, six weeks, Mar to May 2026" },
-      { term: "Structure", value: "SPV structuring, low-ticket access" },
-      { term: "Product", value: "Vaults, portfolio and wallet, resale board, admin panel, sandbox demo" },
-      { term: "Role", value: "Led the concept and the pitch deck" },
-    ],
-    link: { label: "Open Vault Capital", href: "/experiences/tef-ignition" },
-  },
-  {
-    id: "vantedge",
     name: "Vantedge",
-    stamp: "Co-founded",
-    pitch: "A student-led finance and research organisation working across Europe and APAC.",
-    terms: [
-      { term: "Founded", value: "May 2026" },
-      { term: "Network", value: "50+ students, Europe and APAC" },
-      { term: "Desks", value: "M&A, DCM, ECM, Equity Research" },
-      { term: "Role", value: "Co-founder and Head of DCM" },
-    ],
-    link: { label: "Open Vantedge", href: "/experiences/vantaedge" },
+    role: "Co-founder, Head of DCM",
+    when: "Since May 2026",
+    line: "A finance and research organisation run entirely by students.",
+    body: "More than 50 of us across Europe and APAC, split into M&A, DCM, ECM and equity research. I run debt capital markets and wrote its report on the autumn 2026 bond sell-off.",
+    rosette: { folds: 50, cut: "woven", meaning: "50 folds, for more than 50 members" },
+    link: { label: "vantedgeorg.com", href: "https://vantedgeorg.com/" },
   },
   {
-    id: "ai-campus-navigator",
+    name: "Vault Capital",
+    role: "Project lead",
+    when: "TEF Ignition, March to May 2026",
+    line: "Startup investing that doesn't need a big cheque.",
+    body: "Small investors pool money through an SPV and get into rounds that are usually closed to them, with a board where they can resell. We took it through a six-week accelerator.",
+    rosette: { folds: 6, cut: "petals", meaning: "6 folds, one for each week in the accelerator" },
+  },
+  {
     name: "AI Campus Navigator",
-    stamp: "Hackathon",
-    pitch: "Custom AI agents that help students find answers on fragmented university websites.",
-    terms: [
-      { term: "Event", value: "INNOVA/TE 24h Hackathon, Bocconi, 2025" },
-      { term: "Model", value: "B2U licensing, free for students" },
-      { term: "Validation", value: "Survey across Bocconi student groups" },
-      { term: "Stack", value: "AI agents built with Datapizza" },
-    ],
-    link: { label: "Open AI Campus Navigator", href: "/projects/ai-campus-navigator-innovate" },
+    role: "Team of five",
+    when: "INNOVA/TE hackathon, 2025",
+    line: "AI agents that answer the questions a university website makes you hunt for.",
+    body: "We surveyed Bocconi student groups, designed the agents and worked out how universities would pay for them, all in 24 hours.",
+    rosette: { folds: 24, cut: "shell", meaning: "24 folds, one for each hour we had" },
+    link: { label: "How we did it", href: "/projects/ai-campus-navigator-innovate" },
   },
 ];

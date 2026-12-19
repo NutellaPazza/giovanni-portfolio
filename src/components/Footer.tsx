@@ -1,44 +1,21 @@
-import { Link } from "react-router-dom";
 import { profile } from "../data/profile";
-import { navItems } from "./Navbar";
 
 export function Footer() {
-  const external = profile.social.filter((item) => !item.href.startsWith("mailto:"));
-
   return (
-    <footer className="site-footer">
-      <div className="wrap">
-        <div className="footer-grid">
-          <div>
-            <p className="label">GDS · Milan</p>
-            <p className="big">Markets, trading systems and apps.</p>
-          </div>
-          <div className="footer-links">
-            <p className="label">Contact</p>
-            <a href={profile.email}>Email</a>
-            {external.map((item) => (
-              <a key={item.label} href={item.href} target="_blank" rel="noreferrer">
-                {item.label}
-              </a>
-            ))}
-          </div>
-          <div className="footer-links">
-            <p className="label">Site</p>
-            {navItems.map((item) => (
-              <Link key={item.href} to={item.href}>
-                {item.label}
-              </Link>
-            ))}
-            <a href={profile.cvPath} download>
-              CV (PDF)
-            </a>
-          </div>
-        </div>
-        <div className="footer-base">
-          <span>© {new Date().getFullYear()} {profile.name}</span>
-          <span>Backtest figures are historical simulations, not investment advice.</span>
-        </div>
+    <footer className="foot">
+      <p className="foot-line">
+        Write to me at <a href={profile.email}>gdestasio922@gmail.com</a>
+      </p>
+      <div className="foot-row">
+        <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
+        <a href={profile.instagram} target="_blank" rel="noreferrer">Instagram</a>
+        <a href={profile.cv} download>CV (PDF)</a>
       </div>
+      <p className="foot-note">
+        Banknotes are engraved with lines of ink, so the photos here are too, live in your browser. Each section takes the
+        colour of a euro note. Backtests are simulations, not investment advice. Visits are counted with Vercel Analytics, without cookies.
+      </p>
     </footer>
   );
 }

@@ -1,111 +1,60 @@
-export type ContentKind = "experience" | "project" | "article" | "education" | "skill";
+export type LinkItem = { label: string; href: string };
 
-export type LinkItem = {
-  label: string;
-  href: string;
-};
+/** The engraved rosette of an item: its folds count something real about the work. */
+export type Rosette = { folds: number; cut: "woven" | "petals" | "lace" | "shell"; meaning: string };
 
-export type MediaItem = {
-  src: string;
-  alt: string;
-  caption?: string;
-};
+export type Section = { title: string; body: string | string[] };
 
-export type RelatedItem = {
-  kind: ContentKind;
-  slug: string;
-  title: string;
-};
-
-export type Skill = {
-  id: string;
-  name: string;
-  category: "Finance" | "Data" | "Technology" | "Quantitative" | "Tools" | "Soft Skills";
-  usedIn: RelatedItem[];
-};
-
-export type Experience = {
-  id: string;
-  slug: string;
-  organization: string;
-  role: string;
-  location: string;
-  startDate: string;
-  endDate: string;
-  category: "Work Experience" | "Associations" | "Sideworks" | "Competitions";
-  summary: string;
-  overview?: string;
-  responsibilities?: string[];
-  contributions?: string[];
-  learned?: string;
-  skills: string[];
-  image?: MediaItem;
-  links?: LinkItem[];
-  relatedProjects?: RelatedItem[];
-  relatedArticles?: RelatedItem[];
-  documents?: LinkItem[];
-  gallery?: MediaItem[];
-};
+export type Figure = { src: string; alt: string; caption: string; width: number; height: number };
 
 export type Project = {
-  id: string;
   slug: string;
   title: string;
-  category: "Projects" | "Research" | "Hackathons";
   year: string;
-  status: string;
-  summary: string;
-  overview?: string;
-  context?: string;
-  idea?: string;
-  approach?: string;
-  contribution?: string;
-  process?: string[];
-  results?: string;
-  learned?: string;
-  skills: string[];
-  collaborators?: string[];
-  cover?: MediaItem;
-  links?: LinkItem[];
-  documents?: LinkItem[];
-  relatedArticles?: RelatedItem[];
-  relatedExperiences?: RelatedItem[];
-  relatedProjects?: RelatedItem[];
-  gallery?: MediaItem[];
+  kind: string;
+  line: string;
+  rosette: Rosette;
+  sections: Section[];
+  tools: string[];
+  links: LinkItem[];
+  figures?: Figure[];
 };
 
-export type Article = {
-  id: string;
+export type Paper = {
   slug: string;
   title: string;
-  category: "Articles" | "Research" | "Publications";
-  topic: string;
-  date: string;
+  publisher: string;
+  published: string;
   authors: string[];
-  organization?: string;
-  readingTime: string;
-  summary: string;
+  line: string;
+  /** The one thing to remember from the paper, set large. */
+  figure: { value: string; meaning: string };
+  rosette: Rosette;
   body: string[];
-  cover?: MediaItem;
-  links?: LinkItem[];
-  documents?: LinkItem[];
-  relatedProjects?: RelatedItem[];
-  relatedExperiences?: RelatedItem[];
-  relatedArticles?: RelatedItem[];
+  links: LinkItem[];
 };
 
-export type Education = {
+export type Role = {
   id: string;
-  institution: string;
-  program: string;
-  location: string;
-  startDate: string;
-  endDate: string;
-  description: string;
-  coursework: string[];
-  activities: string[];
-  achievements: string[];
-  certifications: string[];
-  relatedProjects?: RelatedItem[];
-  relatedArticles?: RelatedItem[];
+  organisation: string;
+  role: string;
+  place: string;
+  /** "Oct 2025" */
+  start: string;
+  /** "Mar 2026", or null while it is still going. */
+  end: string | null;
+  line: string;
+  did: string[];
+  image?: { src: string; alt: string; width: number; height: number };
+  links?: LinkItem[];
+};
+
+export type Venture = {
+  name: string;
+  role: string;
+  when: string;
+  line: string;
+  body: string;
+  rosette: Rosette;
+  link?: LinkItem;
 };

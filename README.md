@@ -1,36 +1,33 @@
-# Giovanni De Stasio — Portfolio
+# Giovanni De Stasio: portfolio
 
-My personal portfolio and long-term archive covering experience, projects, research and education.
+My personal site: the trading systems and apps I build, the research I write, and what I do when I'm not at a screen.
 
 **Live:** https://giovanni-portfolio-rho.vercel.app/
 
+![The home page: a photo of me on horseback among rock towers, engraved in green lines](public/share.jpg)
+
+## The idea
+
+Banknotes show landscapes and portraits engraved in lines of ink. I study money, so I had my own photos engraved the same way. A small WebGL shader redraws each one in your browser, and every section is printed in the colour of a euro note. Put the cursor on a photo to see the original.
+
 ## Stack
 
-React 19 · TypeScript · Vite · Tailwind CSS · React Router · deployed on Vercel
-
-## How it's organised
-
-All the content is **data-first**: experiences, projects, articles, education and skills are plain typed
-objects in `src/data/`, and the pages render them. Entries link to each other: an article can point to the
-project and the experience it came from. Adding new work therefore means adding data, not changing the
-design.
+React 19, TypeScript, Vite and React Router, with plain CSS. Deployed on Vercel.
 
 ```
 src/
-├── data/          # experiences, projects, articles, education, skills, profile
-├── pages/         # Home, About, Experiences, Projects, Education + detail pages
-├── components/    # Navbar, cards, tabs, media gallery, related-content links…
-└── types.ts       # shared content types
-public/            # images, research PDFs, CV
+├── data/          # projects, papers, ventures, roles and education as typed objects
+├── pages/         # one file per page
+├── components/    # engraved photo, rosettes, portrait lens, intro, navigation
+└── lib/           # the engraving shader and small motion helpers
+public/            # photos, charts, research PDFs, CV
 ```
 
-`PRODUCT.md` and `DESIGN.md` set out the audience, tone and design principles the site follows.
+To add a project or a paper, add an entry in `src/data/`. `DESIGN.md` explains the look, `PRODUCT.md` who the site is for.
 
-## Run locally
+## Run it
 
 ```bash
 npm install
 npm run dev
 ```
-
-Build for production with `npm run build`.

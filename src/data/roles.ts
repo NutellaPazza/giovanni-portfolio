@@ -1,0 +1,81 @@
+import type { Role } from "../types";
+
+export const roles: Role[] = [
+  {
+    id: "vantaedge",
+    organisation: "Vantedge",
+    role: "Co-founder and Head of DCM",
+    place: "Milan, with members across Europe and APAC",
+    start: "May 2026",
+    end: null,
+    line: "A finance and research organisation run by students, now more than 50 of us, with teams on M&A, DCM, ECM and equity research.",
+    did: [
+      "I helped set up the teams and how they work together.",
+      "I run the debt capital markets research: issuer credit profiles, rates, spreads and new bond issues.",
+    ],
+    links: [{ label: "My DCM report", href: "/research/who-will-buy-the-debt" }],
+  },
+  {
+    id: "imc-prosperity-4",
+    organisation: "IMC Prosperity 4",
+    role: "Finalist, competing solo",
+    place: "Online, worldwide",
+    start: "Apr 2026",
+    end: "May 2026",
+    line: "IMC's global trading challenge: five rounds, part manual and part algorithmic, 18,803 teams. I entered alone and reached the final round.",
+    did: [
+      "I wrote and kept reworking my own logic for market making, inventory, risk and option-style pricing, against a simulated order book.",
+    ],
+    image: { src: "/imc-prosperity-4-finalist.jpg", alt: "IMC Prosperity 4 finalist card for the team NutellaPazza", width: 1200, height: 630 },
+  },
+  {
+    id: "tef-ignition",
+    organisation: "TEF Ignition",
+    role: "Project lead, Vault Capital",
+    place: "Milan",
+    start: "Mar 2026",
+    end: "May 2026",
+    line: "Six weeks turning Vault Capital from an idea into something we could pitch.",
+    did: [
+      "I led the project and built the pitch deck: SPV structure, small tickets, revenue model, product flow and talking to investors.",
+      "I mapped the platform itself, from vaults and wallet to the resale board, the admin panel and a sandbox demo.",
+    ],
+  },
+  {
+    id: "finanz",
+    organisation: "Finanz",
+    role: "B2B strategy and business development",
+    place: "Milan, hybrid",
+    start: "Oct 2025",
+    end: "Mar 2026",
+    line: "Market research for a fintech that wanted partners in six European countries.",
+    did: [
+      "I screened more than 300 possible clients by country, size and fit.",
+      "I compared competitors and turned it into short summaries the team used to pick which partnerships to go after.",
+    ],
+  },
+  {
+    id: "ey-campus-ambassador",
+    organisation: "EY",
+    role: "Campus ambassador at Bocconi",
+    place: "Milan",
+    start: "Oct 2025",
+    end: null,
+    line: "I represent EY to Bocconi students and take part in its consulting training and events.",
+    did: [],
+  },
+  {
+    id: "bocconi-quant-finance",
+    organisation: "Bocconi Students for Quantitative Finance",
+    role: "Capital markets and quantitative analyst",
+    place: "Milan",
+    start: "Sep 2025",
+    end: null,
+    line: "I have co-written two of the association's papers, and I take part in its trading simulations and strategy sessions.",
+    did: ["I also competed in a live trading competition."],
+    links: [
+      { label: "The Hormuz paper", href: "/research/hormuz-shock-market-transmission" },
+      { label: "The macro paper", href: "/research/macro-financial-assessment-global-regime" },
+    ],
+  },
+];

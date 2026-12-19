@@ -3,38 +3,33 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Giovanni De Stasio, finance student at Bocconi University. I study financial markets, build trading systems and develop apps."
-    />
-    <meta name="theme-color" content="#0e0f11" />
-    <meta property="og:title" content="Giovanni De Stasio | Markets, trading systems and apps" />
-    <meta
-      property="og:description"
-      content="Finance student at Bocconi. VIX futures research, IMC Prosperity 4 finalist, Head of DCM at Vantedge."
-    />
+    <title>Giovanni De Stasio</title>
+    <meta name="description" content="Giovanni De Stasio studies finance at Bocconi in Milan and builds trading systems and apps." />
+    <meta name="theme-color" content="#dfeee2" />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="/og-placeholder.svg" />
+    <meta property="og:url" content="https://giovanni-portfolio-rho.vercel.app/" />
+    <meta property="og:title" content="Giovanni De Stasio" />
+    <meta property="og:description" content="I study finance at Bocconi and build trading systems and apps." />
+    <meta property="og:image" content="https://giovanni-portfolio-rho.vercel.app/share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://giovanni-portfolio-rho.vercel.app/" />
     <link rel="icon" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Funnel+Sans:wght@300..800&family=Geist+Mono:wght@400;500&display=swap"
-    />
     <script>
-      // Decide before first paint whether the GDS intro plays: home page, first visit this
-      // session, motion allowed. Intro.tsx reads this flag.
+      // Each section is printed in the ink of one euro note (colours in styles.css). Set before
+      // first paint here, then again by App.tsx on every navigation.
+      window.noteFor = function (path) {
+        return { projects: "20", research: "10", ventures: "200", experiences: "5", about: "500" }[path.split("/")[1]] || "100";
+      };
+      document.documentElement.dataset.note = window.noteFor(location.pathname);
+      // Before first paint: the GDS intro plays on the home page, once per session, if motion is allowed.
       try {
         var seen = sessionStorage.getItem("gds-intro-seen");
-        var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
         document.documentElement.dataset.intro = location.pathname === "/" && !seen && !calm ? "on" : "off";
       } catch (e) {
         document.documentElement.dataset.intro = "off";
       }
     </script>
-    <title>Giovanni De Stasio | Markets, trading systems and apps</title>
   </head>
   <body>
     <div id="root"></div>
